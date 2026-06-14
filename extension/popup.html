@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="fonts.css" />
+  <style>
+    body {
+      width: 320px;
+      font-family: var(--ub-sans);
+      margin: 0;
+      background: #ffffff;
+      color: #1e1e1e;
+    }
+    header {
+      padding: 14px 16px 12px;
+      background: #0090a2;
+      color: #fff;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    /* Logo keeps its original shape (the PNG is a rounded badge), no crop. */
+    .logo {
+      height: 38px;
+      width: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+    h1 { font-family: var(--ub-display); font-weight: 600; font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+    .tagline { font-size: 11.5px; color: rgba(255, 255, 255, 0.85); margin-top: 1px; }
+    section { padding: 12px 16px; }
+    .row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+    .row label { flex: 1; }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border: 1px solid #ddd8cf;
+      border-radius: 7px;
+      font-size: 12.5px;
+      background: #fff;
+    }
+    h2 { font-family: var(--ub-display); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6b6e; margin: 0 0 8px; }
+    .friend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #ebe7e0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .friend:hover { background: #f6f4ef; }
+    .caret { color: #9bb0b3; font-size: 10px; width: 10px; }
+    .friend-name { flex: 1; font-family: var(--ub-display); font-weight: 500; font-size: 13.5px; }
+    .friend-detail {
+      padding: 8px 4px 12px 18px;
+      border-bottom: 1px solid #ebe7e0;
+      font-size: 12px;
+      color: #333333;
+      line-height: 1.5;
+    }
+    .detail-meaning { margin-bottom: 6px; }
+    .detail-facts { margin: 0 0 6px; padding-left: 16px; }
+    .detail-facts li { margin: 2px 0; }
+    .detail-note { font-size: 11px; color: #5b6b6e; font-style: italic; }
+    /* Friend status shown as a colored flag (matches the in-page LookOutPal). */
+    .pmood { display: inline-flex; align-items: center; line-height: 0; flex-shrink: 0; }
+    .pmood svg { width: 19px; height: 19px; }
+    .pmood .pole { stroke: #9aa0a6; stroke-width: 2; stroke-linecap: round; fill: none; }
+    .pmood .cloth { fill: currentColor; }
+    .pmood-urgent { color: #dd2e44; }
+    .pmood-low { color: #e8833a; }
+    .pmood-mixed { color: #e6a700; }
+    .pmood-ok { color: #2e9e5b; }
+    .friend-meta { font-size: 11px; color: #5b6b6e; }
+    .empty { font-size: 12.5px; color: #5b6b6e; font-style: italic; }
+    button.wipe {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #e0b9a8;
+      background: #fdf0e7;
+      color: #9c4a26;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    footer {
+      padding: 10px 16px 14px;
+      font-size: 10.5px;
+      color: #9bb0b3;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="logo" src="icon.png" alt="LookOutPal" />
+      <div>
+        <h1>LookOutPal</h1>
+        <div class="tagline">It sees what you see. It talks only to you.</div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="row">
+      <label for="enabled">Enabled</label>
+      <input type="checkbox" id="enabled" />
+    </div>
+    <div class="row" style="flex-direction: column; align-items: stretch;">
+      <label for="relayUrl" style="margin-bottom: 4px;">Relay URL</label>
+      <input type="text" id="relayUrl" placeholder="http://localhost:8787" />
+    </div>
+    <div class="row">
+      <label for="mutualsOnly">Only my friends (mutuals)</label>
+      <input type="checkbox" id="mutualsOnly" />
+    </div>
+    <div id="mutualsBox" style="display:none;">
+      <label for="mutuals" style="font-size:12px; color:#5b6b6e; display:block; margin-bottom:4px;">
+        Friends' usernames, one per line. Only these get analyzed.
+      </label>
+      <textarea id="mutuals" rows="4" placeholder="sam_climbs&#10;lena_runs&#10;mia.paints"
+        style="width:100%; box-sizing:border-box; padding:6px 8px; border:1px solid #ddd8cf;
+        border-radius:7px; font-size:12.5px; font-family:inherit; resize:vertical;"></textarea>
+    </div>
+    <div style="font-size:11px; color:#5b6b6e; margin-top:8px; line-height:1.4;">
+      Ads and "Suggested for you" posts are always skipped automatically.
+    </div>
+  </section>
+
+  <section>
+    <h2>Friends on your radar</h2>
+    <div id="friends"></div>
+  </section>
+
+  <section>
+    <button class="wipe" id="wipe">Wipe all data</button>
+  </section>
+
+  <footer>
+    LookOutPal is not a diagnostic tool. It notices patterns a caring friend might
+    notice and suggests you reach out, that's all it does, by design.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

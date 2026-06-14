@@ -1,0 +1,30 @@
+# --- Excluded project (per request) ---
+tabite/
+
+# --- Secrets / private data: never publish ---
+.env
+.env.*
+# relay/state.json contains real users' private analysis data
+relay/state.json
+
+# --- Dependencies & build output ---
+node_modules/
+dist/
+build/
+.vercel/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Local tooling / logs / OS cruft ---
+.claude/
+.playwright-mcp/
+.abacusai/
+*.err
+*.log
+.DS_Store
+Thumbs.db

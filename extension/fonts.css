@@ -1,0 +1,21 @@
+/* LookOutPal type system. Two distinctive, warm faces bundled locally so they
+   render even inside Instagram's strict CSP (remote Google Fonts are blocked).
+   Bricolage Grotesque (display) gives the product a friendly, human voice;
+   Hanken Grotesk (body) is a humanist grotesque that stays crisp at tiny sizes. */
+
+/* Display — Bricolage Grotesque */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Bricolage-500.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Bricolage-600.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Bricolage-700.woff2") format("woff2"); }
+
+/* Body — Hanken Grotesk */
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Hanken-400.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Hanken-500.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Hanken-600.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Hanken-700.woff2") format("woff2"); }
+
+:root {
+  --ub-display: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
+  --ub-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --ub-hand: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
+}

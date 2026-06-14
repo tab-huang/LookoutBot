@@ -1,0 +1,183 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesque:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#3d3528; --muted:#8a7d5e; --line:#e7ddc7;
+    --cream:#fbf6ea; --card:#ffffff;
+    --gold:#f5b301; --gold-soft:#fff4d2;
+    --blue:#3b6ea5; --blue-soft:#e7f0fa;
+    --green:#3f9d6b; --green-soft:#e4f3ea;
+    --red:#d2603a; --red-soft:#fbe8df;
+    --purp:#7a5ea8; --purp-soft:#efe9f7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Hanken Grotesque',-apple-system,Segoe UI,sans-serif;
+    background:var(--cream); color:var(--ink);
+    width:1600px; padding:54px 60px 48px;
+  }
+  h1{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:40px; letter-spacing:-.5px; display:flex; align-items:center; gap:12px;}
+  .sub{color:var(--muted); font-size:18px; margin:8px 0 34px; font-weight:500;}
+
+  .flow{display:grid; grid-template-columns:1fr 64px 1fr 64px 1fr; gap:0; align-items:stretch;}
+  .col{display:flex; flex-direction:column;}
+
+  .zone{
+    background:var(--card); border:1.5px solid var(--line); border-radius:22px;
+    padding:22px 22px 24px; flex:1; position:relative;
+  }
+  .zone-head{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:22px; display:flex; align-items:center; gap:10px; margin-bottom:4px;}
+  .zone-tag{font-size:13.5px; color:var(--muted); font-weight:600; margin-bottom:18px;}
+  .chip{display:inline-block; font-size:12.5px; font-weight:700; padding:3px 11px; border-radius:999px; letter-spacing:.2px;}
+
+  .card{
+    border:1.5px solid var(--line); border-radius:15px; padding:14px 15px; margin-bottom:13px;
+    background:#fffdf8;
+  }
+  .card:last-child{margin-bottom:0;}
+  .card .t{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:16.5px; display:flex; align-items:center; gap:8px;}
+  .card .file{font-family:'Hanken Grotesque'; font-weight:600; font-size:12px; color:var(--blue); background:var(--blue-soft); padding:2px 8px; border-radius:6px; margin-left:auto;}
+  .card .d{font-size:13.7px; color:#5c5340; line-height:1.5; margin-top:7px;}
+  .card .d b{color:var(--ink);}
+
+  .arrow{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding-top:74px;}
+  .arrow .lbl{font-size:12.5px; font-weight:700; color:var(--ink); text-align:center; line-height:1.3; max-width:62px;}
+  .arrow .ar{font-size:30px; color:var(--gold); line-height:.6;}
+  .arrow .ret{font-size:11.5px; font-weight:600; color:var(--muted); text-align:center; line-height:1.25; max-width:64px;}
+
+  .pill{font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; display:inline-block;}
+  .stack{display:flex; gap:6px; flex-wrap:wrap; margin-top:3px;}
+
+  .footer{display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin-top:26px;}
+  .fcard{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:15px 17px;}
+  .fcard .ft{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+  .fcard .fd{font-size:13.3px; color:#5c5340; line-height:1.5;}
+  .fcard .fd b{color:var(--ink);}
+
+  .langbar{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; align-items:center;}
+  .lang{font-size:13px; font-weight:700; padding:5px 13px; border-radius:999px; border:1.5px solid var(--line); background:#fff;}
+</style>
+</head>
+<body>
+  <h1>💛 UpbeatBot — Technical Implementation</h1>
+  <div class="sub">An AI companion that scrolls with you and privately nudges <i>you</i> when a friend might be struggling. It sees only what you see, and talks only to you.</div>
+
+  <div class="flow">
+
+    <!-- COLUMN 1: BROWSER -->
+    <div class="col">
+      <div class="zone">
+        <div class="zone-head">🧩 Chrome Extension</div>
+        <div class="zone-tag">Vanilla JavaScript · Manifest V3 · runs on instagram.com + demo feed</div>
+
+        <div class="card">
+          <div class="t">Content script <span class="file">content.js</span></div>
+          <div class="d"><b>MutationObserver</b> reads the live feed DOM as you scroll — pulls author, caption, comments, timestamps &amp; images. <b>Mutuals-only privacy filter</b>, then batches 5–10 posts. Renders flags, nudges &amp; the full-screen crisis overlay.</div>
+        </div>
+        <div class="card">
+          <div class="t">Service worker <span class="file">background.js</span></div>
+          <div class="d">Thin network proxy — the only piece allowed to reach <b>localhost</b> from the Instagram origin (page CSP blocks the rest).</div>
+        </div>
+        <div class="card">
+          <div class="t">Popup + storage <span class="file">popup.js</span></div>
+          <div class="d">Friends “radar”, settings &amp; one-tap <b>wipe-all-data</b>. <b>chrome.storage.local</b> holds settings only — never your friends’ posts.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARROW 1 -->
+    <div class="arrow">
+      <div class="lbl">batched posts</div>
+      <div class="ar">→</div>
+      <div class="ret">↩ flags · nudges · status</div>
+    </div>
+
+    <!-- COLUMN 2: RELAY -->
+    <div class="col">
+      <div class="zone">
+        <div class="zone-head">🐍 Local Relay Server</div>
+        <div class="zone-tag">Python · FastAPI + Uvicorn · <code>localhost:8787</code></div>
+
+        <div class="card">
+          <div class="t">API <span class="file">main.py</span></div>
+          <div class="d">Endpoints <b>/analyze · /draft · /cheer · /radar</b>. Holds the API key (never shipped in the extension). <b>Pydantic</b> validates every model reply; vision path for image posts.</div>
+        </div>
+        <div class="card">
+          <div class="t">Decision engine <span class="file">decide.py</span></div>
+          <div class="d">Per-friend <b>trend memory</b>, flag bucketing, sarcasm-aware <b>nudge rules + cooldowns</b>. Drift needs 4+ low posts over 10+ days — not one bad day.</div>
+        </div>
+        <div class="card">
+          <div class="t">Analysis prompt <span class="file">rubric.py</span></div>
+          <div class="d">The sarcasm-aware signal taxonomy: tags every post <b>genuine / joking / ambiguous</b> so dark humor isn’t mistaken for crisis.</div>
+        </div>
+        <div class="card" style="background:var(--gold-soft); border-color:#f0d999;">
+          <div class="t">Memory <span class="file">state.json</span></div>
+          <div class="d"><b>Derived signals only</b> — mood scores, tone, evidence quotes. Raw captions are analyzed then discarded.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARROW 2 -->
+    <div class="arrow">
+      <div class="lbl">posts + rubric</div>
+      <div class="ar">→</div>
+      <div class="ret">↩ structured JSON</div>
+    </div>
+
+    <!-- COLUMN 3: LLM -->
+    <div class="col">
+      <div class="zone">
+        <div class="zone-head">🤖 LLM Gateway</div>
+        <div class="zone-tag">OpenRouter · OpenAI-compatible SDK · model is one swappable string</div>
+
+        <div class="card">
+          <div class="t">Post classification</div>
+          <div class="d">For each post returns: <b>mood score</b>, <b>tone</b> + confidence, <b>signals</b> (hopelessness, late-night, self-deprecation…), <b>mean comments</b>, and an <b>acute-risk</b> flag.</div>
+          <div class="stack" style="margin-top:10px;">
+            <span class="pill" style="background:var(--green-soft);color:var(--green);">genuine</span>
+            <span class="pill" style="background:var(--gold-soft);color:#9a7400;">joking-hyperbole</span>
+            <span class="pill" style="background:var(--purp-soft);color:var(--purp);">ambiguous</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="t">Message drafting</div>
+          <div class="d">A second prompt drafts <b>2–3 ways to reach out</b> — a supportive comment or a low-pressure DM — that <i>you</i> edit and send. Vision-aware so it can reference the photo.</div>
+        </div>
+        <div class="card" style="background:var(--red-soft); border-color:#eec3b0;">
+          <div class="t">🚨 Acute-risk path</div>
+          <div class="d">genuine tone + high confidence → full-screen takeover with the <b>988</b> Lifeline and exact words to say. Never auto-messages anyone.</div>
+        </div>
+
+        <div class="langbar">
+          <span class="lang" style="background:#fff4d2;">JavaScript</span>
+          <span class="lang" style="background:#e7f0fa;">Python</span>
+          <span class="lang" style="background:#e4f3ea;">FastAPI</span>
+          <span class="lang" style="background:#efe9f7;">Pydantic</span>
+          <span class="lang" style="background:#fbe8df;">OpenRouter</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER: the 3 design principles -->
+  <div class="footer">
+    <div class="fcard">
+      <div class="ft">👁️ Sees only what you see</div>
+      <div class="fd">No screenshots, no OCR, no logging into friends’ accounts — the content script reads the same DOM <b>you’re already looking at</b>.</div>
+    </div>
+    <div class="fcard">
+      <div class="ft">🔒 Talks only to you</div>
+      <div class="fd">Nudges never reach the friend, a parent, or a platform. <b>No server database</b> of anyone — trends live locally and one tap wipes them.</div>
+    </div>
+    <div class="fcard">
+      <div class="ft">📈 Trends, not single posts</div>
+      <div class="fd">Per-friend baselines + cooldowns mean one sad post is just being human. <b>Sarcasm is classified, not flagged</b> — beating naive sentiment’s false-positive flood.</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>photogram, demo feed</title>
+  <style>
+    :root {
+      --border: #dbdbdb;
+      --text: #262626;
+      --muted: #8e8e8e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fafafa;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .topbar-inner {
+      max-width: 470px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-style: italic; font-weight: 700; }
+    .demo-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9c6b16;
+      background: #fdf2dc;
+      border: 1px solid #f0dcb2;
+      border-radius: 99px;
+      padding: 3px 10px;
+    }
+    main { max-width: 470px; margin: 16px auto 80px; padding: 0 8px; }
+
+    article.post {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+    .avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 14px;
+      flex-shrink: 0;
+    }
+    .post-header a { color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
+    .post-time { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+    .post-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+    }
+    .g1  { background: linear-gradient(135deg, #f6d365, #fda085); }
+    .g2  { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+    .g3  { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+    .g4  { background: linear-gradient(135deg, #fad0c4, #ffd1ff); }
+    .g5  { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+    .g6  { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+    .g7  { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+    .g8  { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .g9  { background: linear-gradient(135deg, #fddb92, #d1fdff); }
+    .g10 { background: linear-gradient(135deg, #ebc0fd, #d9ded8); }
+    .g11 { background: linear-gradient(135deg, #4b5563, #1f2937); }
+
+    .post-body { padding: 12px 14px; }
+    .caption { font-size: 14px; line-height: 1.45; margin-bottom: 8px; }
+    .caption b { margin-right: 6px; }
+    .comment { font-size: 13.5px; line-height: 1.45; margin: 4px 0; }
+    .comment b { margin-right: 6px; }
+
+    #sentinel { height: 1px; }
+    .feed-end {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px 0;
+      display: none;
+    }
+
+    /* ---- Stories tray ---- */
+    .story-tray {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 6px 4px 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .story-bubble {
+      background: none; border: none; padding: 0; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      flex-shrink: 0; width: 68px;
+    }
+    .story-ring {
+      width: 62px; height: 62px; border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-avatar {
+      width: 56px; height: 56px; font-size: 20px;
+      border: 2px solid #fff;
+    }
+    .story-name {
+      font-size: 12px; color: var(--text); max-width: 66px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* ---- Story viewer (full-screen) ---- */
+    .story-viewer { position: fixed; inset: 0; z-index: 1000; }
+    .sv-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.85); }
+    .sv-card {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(94vw, 380px); height: min(92vh, 680px);
+      border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 60px rgba(0,0,0,.5);
+    }
+    .sv-bars { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 4px; z-index: 3; }
+    .sv-bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.4); overflow: hidden; }
+    .sv-bar-fill { height: 100%; width: 0; background: #fff; }
+    .sv-bar-fill.on { width: 100%; }
+    .sv-header {
+      position: absolute; top: 18px; left: 12px; right: 12px; z-index: 3;
+      display: flex; align-items: center; gap: 9px; color: #fff;
+    }
+    .sv-avatar { width: 30px; height: 30px; font-size: 13px; }
+    .sv-user { font-weight: 700; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+    .sv-time { font-size: 12px; opacity: .85; }
+    .sv-close {
+      margin-left: auto; background: none; border: none; color: #fff;
+      font-size: 26px; line-height: 1; cursor: pointer; opacity: .9;
+    }
+    .sv-emoji { font-size: 120px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.25)); }
+    .sv-caption {
+      position: absolute; left: 16px; right: 16px; bottom: 56px; z-index: 3;
+      color: #fff; font-size: 17px; font-weight: 600; line-height: 1.4;
+      text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.55);
+    }
+    .sv-hint {
+      position: absolute; bottom: 18px; left: 0; right: 0; z-index: 3;
+      text-align: center; color: rgba(255,255,255,.7); font-size: 11px;
+    }
+    .sv-nav { position: absolute; top: 0; bottom: 0; z-index: 2; cursor: pointer; }
+    .sv-prev { left: 0; width: 33%; }
+    .sv-next { left: 33%; right: 0; width: 67%; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">photogram</div>
+      <div class="demo-badge">SYNTHETIC DEMO FEED, no real people</div>
+    </div>
+  </header>
+  <main>
+    <div class="story-tray" id="story-tray"></div>
+    <div id="feed"></div>
+    <div id="sentinel"></div>
+    <div class="feed-end" id="feed-end">you're all caught up 🤍</div>
+  </main>
+  <div class="story-viewer" id="story-viewer" hidden></div>
+  <script src="data.js"></script>
+  <script src="feed.js"></script>
+</body>
+</html>

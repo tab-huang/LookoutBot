@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LookOutPal — notice when a friend is quietly struggling</title>
+  <meta name="description" content="LookOutPal is a Chrome extension that scrolls Instagram with you and privately nudges you when a friend's posts hint they're having a hard time, then helps you find the words to reach out. Private by design. It never messages anyone." />
+
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="chip"><img src="assets/icon.png" alt="" /></span>
+        LookOutPal
+      </a>
+      <nav class="nav-links">
+        <a href="#problem">The problem</a>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="btn btn-primary" href="#get">Add to Chrome</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">A Chrome extension for Instagram</p>
+          <h1 class="hero-title">
+            Notice when a friend is<br />
+            <span class="accent">quietly struggling.</span>
+          </h1>
+          <p class="hero-sub">
+            LookOutPal scrolls with you and privately nudges <em>you</em> when a
+            friend's posts hint they're having a hard time, then helps you find
+            the words to reach out.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#get">Add to Chrome →</a>
+            <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+          </div>
+          <p class="hero-fine">
+            <b>It talks only to you.</b> Never messages anyone. Never reports to anyone.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <img class="badge" src="assets/tabite.png" alt="LookOutPal logo" />
+          <div class="nudge-mock">
+            <div class="nm-head">
+              <span class="nm-dot"></span>
+              <span class="nm-title">Heads up about @sam</span>
+            </div>
+            <div class="nm-body">
+              Their last few posts seem a little low. A quick check-in from you
+              might mean a lot right now.
+            </div>
+            <div class="nm-ev">"do you ever feel like you could just disappear"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <div class="trust">
+      <div class="wrap trust-inner">
+        <span>Private by design</span>
+        <span class="plus">+</span>
+        <span>Never messages anyone</span>
+        <span class="plus">+</span>
+        <span>You stay in control</span>
+        <span class="plus">+</span>
+        <span>Not a diagnostic tool</span>
+      </div>
+    </div>
+
+    <!-- Problem -->
+    <section class="block" id="problem">
+      <div class="wrap problem-grid">
+        <div class="mask-card">
+          <img src="assets/example.png" alt="A smiling face overlapping a hidden sad face" />
+        </div>
+        <div class="problem-copy">
+          <p class="kicker">The problem</p>
+          <p class="big">
+            Almost nobody posts "I'm not okay." They post the highlight reel,
+            and quietly carry the rest.
+          </p>
+          <p>
+            People who are struggling rarely say it outright. The signals are
+            there, a flatter caption, a 3am post, pulling back from the group,
+            harsh comments piling up, but they're easy to scroll past when
+            you're moving fast.
+          </p>
+          <p>
+            By the time someone <em>does</em> reach out and ask, you often wish
+            you'd noticed sooner. LookOutPal is the friend who's paying a little
+            more attention.
+          </p>
+          <div class="stat-row">
+            <div class="stat">
+              <div class="num">1 in 5</div>
+              <div class="lbl">young adults live with a mental health condition</div>
+            </div>
+            <div class="stat">
+              <div class="num">Most</div>
+              <div class="lbl">never say a word about it to the people closest to them</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="block alt" id="how">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 class="head">Three quiet steps, all on your side.</h2>
+        <p class="lead">LookOutPal rides along as you use Instagram normally. Nothing changes about how you scroll.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="n">1</div>
+            <h3>Watches the feed with you</h3>
+            <p>
+              As you scroll, it reads your friends' posts, captions, and comments,
+              the same things you already see. Ads and "Suggested for you" are
+              always skipped.
+            </p>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <h3>Reads the room with AI</h3>
+            <p>
+              An emotionally-aware model tells genuine distress from "this exam is
+              killing me 💀" hyperbole, and flags hostile comments aimed at your
+              friend.
+            </p>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <h3>Nudges you to reach out</h3>
+            <p>
+              When something stands out, a gentle private nudge appears, just for
+              you, with a draft message so you never have to stare at a blank box.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="block" id="features">
+      <div class="wrap">
+        <p class="kicker">What it does</p>
+        <h2 class="head">A caring friend's instincts, built in.</h2>
+        <p class="lead">Small, calm signals, never alarms, plus help saying the right thing.</p>
+        <div class="features">
+          <div class="feature">
+            <div class="ic">🚩</div>
+            <div>
+              <h3>Gentle status flags</h3>
+              <p>
+                Each friend gets a quiet color flag, green when they're doing
+                alright, warmer tones when they might need a check-in. You see
+                trends, never a diagnosis.
+              </p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="ic">💬</div>
+            <div>
+              <h3>Words, drafted for you</h3>
+              <p>
+                One tap drafts warm, human message options, a public comment or a
+                private DM, that sound like you, not like a therapist or a bot.
+              </p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="ic">🛡️</div>
+            <div>
+              <h3>Spots the pile-ons</h3>
+              <p>
+                Reads the comment thread for mockery and bullying aimed at your
+                friend, and suggests a supportive reply to counter it.
+              </p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="ic">🤝</div>
+            <div>
+              <h3>Serious moments, handled with care</h3>
+              <p>
+                If a post suggests real crisis, LookOutPal slows down, speaks
+                plainly, and surfaces the 988 lifeline, gently, never like a PSA.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="block privacy" id="privacy">
+      <div class="wrap privacy-grid">
+        <div>
+          <p class="kicker">Privacy &amp; ethics</p>
+          <h2 class="head">It sees what you see.<br />It talks only to you.</h2>
+          <p class="lead">
+            LookOutPal is built to deserve trust. It's a private prompt to reach
+            out, nothing more.
+          </p>
+        </div>
+        <ul class="priv-list">
+          <li><span class="check">✓</span> It never messages, comments, or DMs anyone on its own, you always send.</li>
+          <li><span class="check">✓</span> It never reports anyone to anyone, no dashboards, no alerts to third parties.</li>
+          <li><span class="check">✓</span> You choose exactly which friends are on your radar, and can wipe all data anytime.</li>
+          <li><span class="check">✓</span> It only looks at posts already on your screen. Ads and suggestions are ignored.</li>
+          <li><span class="check">✓</span> It is not a diagnostic or clinical tool. It notices what a caring friend might, and suggests you reach out.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta" id="get">
+      <div class="wrap">
+        <h2>Be the friend who <span class="accent">noticed.</span></h2>
+        <p>Add LookOutPal to Chrome and start paying a little more attention, quietly, to the people you care about.</p>
+        <div class="hero-cta">
+          <a class="btn btn-teal btn-lg" href="#">Add to Chrome →</a>
+          <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-inner">
+        <span class="foot-brand"><img src="assets/icon.png" alt="" /> LookOutPal</span>
+        <span class="foot-copy">© 2026 LookOutPal</span>
+        <nav class="foot-links">
+          <a href="#problem">The problem</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+      </div>
+      <p class="disclaimer">
+        LookOutPal is not a diagnostic tool and does not provide medical advice. It
+        notices patterns a caring friend might notice and suggests you reach out,
+        that's all it does, by design. If you or someone you know is in crisis,
+        call or text 988 (U.S. Suicide &amp; Crisis Lifeline).
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

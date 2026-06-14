@@ -1,0 +1,675 @@
+/* LookOutPal, injected UI. Warm, calm, non-alarming (except the crisis flow). */
+
+#headsup-toasts {
+  position: fixed;
+  bottom: 20px;
+  /* Bottom-left so toasts never collide with the LookOutPal (bottom-right). */
+  left: 20px;
+  z-index: 2147483646;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  font-family: var(--ub-sans);
+}
+
+.headsup-toast {
+  background: #ffffff;
+  border: 1px solid #ebe7e0;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(60, 45, 10, 0.18);
+  padding: 14px 16px;
+  color: #1e1e1e;
+  animation: headsup-in 0.35s ease;
+}
+
+@keyframes headsup-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.headsup-toast-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.headsup-title { font-family: var(--ub-display); font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; }
+.headsup-heart { font-size: 15px; }
+
+.headsup-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #9bb0b3;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.headsup-body { font-size: 13.5px; line-height: 1.45; }
+
+.headsup-evidence {
+  font-size: 12px;
+  color: #5b6b6e;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.headsup-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+.headsup-btn {
+  border-radius: 8px;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.headsup-primary { background: #0090a2; color: #fff; }
+.headsup-primary:hover { background: #007a8a; }
+.headsup-ghost { background: transparent; color: #5b6b6e; border-color: #ddd8cf; }
+.headsup-ghost:hover { background: #f3f1ec; }
+
+.headsup-suggestions { margin-top: 10px; font-size: 13px; }
+
+.headsup-suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f3f1ec;
+  margin-bottom: 6px;
+}
+
+.headsup-channel {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: #006b79;
+  border-radius: 5px;
+  padding: 2px 6px;
+  margin-top: 2px;
+}
+
+.headsup-suggestion-text { flex: 1; line-height: 1.4; }
+
+.headsup-copy { background: #fff; border-color: #ddd8cf; color: #1e1e1e; flex-shrink: 0; }
+
+.headsup-note { font-size: 11.5px; color: #5b6b6e; margin-top: 4px; }
+
+/* On-post bot button → "Something kind to say" reply card (reuses .headsup-toast). */
+.headsup-cheer-sub { font-size: 12.5px; color: #5b6b6e; margin: 2px 0 9px; }
+.headsup-cheer-card .headsup-suggestions { margin-top: 0; }
+
+/* ---- On-page post tools (bot button + flag) ---- */
+
+/* The cluster sits in the header LEFT of Instagram's "..." menu so it no longer
+   covers those 3 dots. Bot button on the left, flag on the right. */
+.headsup-posttools {
+  position: absolute;
+  top: 10px;
+  right: 52px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Bot button, same circular size as the flag. */
+.headsup-cheer {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.headsup-cheer:hover { transform: scale(1.09); }
+.headsup-cheer:active { transform: scale(0.96); }
+.headsup-cheer-glyph { display: block; width: 100%; height: 100%; line-height: 0; }
+/* These two stay circular, so the logo image fills (covers) the circle. */
+.headsup-cheer .headsup-bot-img,
+.headsup-cheer-glyph-head .headsup-bot-img { width: 100%; height: 100%; object-fit: cover; }
+.headsup-cheer-glyph-head {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+/* The flag is now a static item inside the cluster (relative, so its hover
+   tooltip still anchors to it). */
+.headsup-flag {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+  cursor: default;
+}
+
+/* The flag icon, colored per level via currentColor on the cloth. */
+.headsup-flag-glyph { display: inline-flex; line-height: 0; }
+.headsup-flag-svg { width: 17px; height: 17px; display: block; }
+.headsup-flag-pole { stroke: #9aa0a6; stroke-width: 2; stroke-linecap: round; fill: none; }
+.headsup-flag-cloth { fill: currentColor; }
+.headsup-flag-crisis, .headsup-flag-heavy { color: #dd2e44; } /* red */
+.headsup-flag-watch { color: #e6a700; }                       /* yellow */
+.headsup-flag-good  { color: #2e9e5b; }                       /* green */
+.headsup-flag-unrelated { color: #2e9e5b; }                   /* green, no worries */
+
+/* Story flag: fixed, just under the live story status badge. */
+#headsup-story-flag {
+  position: fixed;
+  top: 52px;
+  right: 18px;
+  z-index: 2147483646;
+}
+
+/* DM header tools cluster: the support button + the chat flag, side by side
+   just after the partner's name (mirrors the on-post tools cluster). */
+.headsup-dm-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  vertical-align: middle;
+  position: relative;
+  z-index: 2147483646;
+}
+/* The flag here is a normal .headsup-flag (white circle + hover tooltip), same
+   as on posts; lift its tooltip above the IG header chrome. */
+.headsup-dm-tools .headsup-flag-tip { z-index: 2147483647; }
+
+/* "Draft something supportive" button in the DM header cluster. */
+.headsup-dm-support {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f3f1ec;
+  cursor: pointer;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.headsup-dm-support:hover { background: #e7e2d9; transform: scale(1.08); }
+.headsup-dm-support:active { transform: scale(0.96); }
+.headsup-dm-support .headsup-cheer-glyph-head { width: 22px; height: 22px; }
+
+/* Explanation tooltip, hidden until you hover the dot. */
+.headsup-flag-tip {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  width: 226px;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 9px 11px;
+  border-radius: 9px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  font-family: var(--ub-sans);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+.headsup-flag:hover .headsup-flag-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.headsup-flag-label {
+  font-family: var(--ub-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 3px;
+}
+.headsup-flag-why {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* ---- Friend name badges (feed headers + profile pages) ---- */
+
+.headsup-namebadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 2px 9px;
+  margin-left: 8px;
+  white-space: nowrap;
+  font-family: var(--ub-sans);
+  vertical-align: middle;
+}
+
+.headsup-urgent { background: #fdecea; color: #b3261e; border: 1px solid #f2c4bf; }
+.headsup-low    { background: #fdf0e7; color: #b4541f; border: 1px solid #f0d4bd; }
+.headsup-mixed  { background: #fdf6dc; color: #9c7a16; border: 1px solid #ecdfae; }
+
+#headsup-profile-badge {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  padding: 4px 12px;
+}
+
+/* Story badge: floats over the full-screen story viewer (stories have no
+   stable element to attach to, so this is fixed-position, top-center). */
+#headsup-story-badge {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483646;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-family: var(--ub-sans);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* ---- Crisis overlay: deliberately serious ---- */
+
+#headsup-crisis {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(20, 16, 10, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ub-sans);
+}
+
+.headsup-crisis-card {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 520px;
+  width: calc(100% - 48px);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px;
+  color: #1e1e1e;
+}
+
+.headsup-crisis-title { font-family: var(--ub-display); font-size: 23px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+.headsup-crisis-body { font-size: 14.5px; line-height: 1.55; }
+
+.headsup-crisis-evidence {
+  font-size: 12.5px;
+  color: #8a4b2d;
+  background: #fdf0e7;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 10px 0;
+  font-style: italic;
+}
+
+.headsup-crisis-steps p { font-size: 13.5px; line-height: 1.5; margin: 10px 0; }
+
+/* ---- LookOutPal (in-page companion, bottom-right corner) ---- */
+
+#headsup-bot {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483646;
+  font-family: var(--ub-sans);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* Launcher shows the logo in its original shape (the PNG is a rounded badge on
+   transparency), so no circle / cropping here. */
+#headsup-bot-launcher {
+  width: 66px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  display: block;
+  line-height: 0;
+  transition: transform 0.15s ease;
+}
+#headsup-bot-launcher:hover { transform: translateY(-2px) scale(1.03); }
+#headsup-bot.open #headsup-bot-launcher { transform: scale(0.94); }
+
+.headsup-bot-avatar { display: block; line-height: 0; }
+.headsup-bot-img { width: 100%; height: auto; display: block; }
+#headsup-bot-launcher .headsup-bot-img { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28)); }
+/* Small logo in the panel header, original shape (sits on the teal header). */
+.headsup-bot-avatar-sm { width: 30px; flex-shrink: 0; }
+
+#headsup-bot-panel {
+  width: 330px;
+  max-height: 76vh;
+  background: #ffffff;
+  border: 1px solid #e7e2d9;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(10, 60, 70, 0.22), 0 2px 8px rgba(10, 60, 70, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #1e1e1e;
+  font-family: var(--ub-sans);
+  animation: headsup-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+/* The bug fix: an ID rule (display:flex) beats the [hidden] UA rule, so without
+   this the panel could never actually hide. This restores normal toggling. */
+#headsup-bot-panel[hidden] { display: none; }
+
+.headsup-bot-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  background: #0090a2;
+  color: #fff;
+}
+.headsup-bot-head .headsup-bot-avatar { color: #fff; }
+.headsup-bot-name { font-family: var(--ub-display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+.headsup-bot-x {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.22);
+  border: none;
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.headsup-bot-x:hover { background: rgba(255, 255, 255, 0.35); }
+
+.headsup-bot-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #ebe7e0;
+}
+.headsup-bot-sortsel {
+  flex: 1;
+  font-family: var(--ub-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #ddd8cf;
+  background: #fff;
+  color: #1e1e1e;
+  cursor: pointer;
+}
+.headsup-bot-sortsel:focus { outline: none; border-color: #0090a2; }
+.headsup-bot-reverse {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid #ddd8cf;
+  background: #fff;
+  color: #5b6b6e;
+  font-size: 15px;
+  cursor: pointer;
+}
+.headsup-bot-reverse:hover { background: #f3f1ec; }
+.headsup-bot-reverse.flipped { background: #ebe7e0; color: #1e1e1e; }
+
+.headsup-bot-list { overflow-y: auto; padding: 6px; max-height: 42vh; }
+
+/* The three collapsible sections (Analysis / Supportive Comment / Activity), all
+   styled identically: an uppercase header with a chevron that toggles its body.
+   They behave as an accordion (one open at a time). */
+.headsup-bot-section { border-top: 1px solid #ebe7e0; }
+.headsup-bot-sectionhead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--ub-display);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5b6b6e;
+}
+.headsup-bot-sectionhead:hover { background: #f6f4ef; }
+.headsup-bot-sectionhead.open { color: #00788a; }
+.headsup-bot-sectionchev { font-size: 10px; color: #9bb0b3; width: 10px; flex-shrink: 0; }
+.headsup-bot-sectionhead.open .headsup-bot-sectionchev { color: #0090a2; }
+.headsup-bot-sectionbody { flex-direction: column; }
+.headsup-bot-sectionbody[hidden] { display: none; }
+.headsup-bot-sectionbody:not([hidden]) { display: flex; }
+
+.headsup-bot-empty {
+  font-size: 12.5px;
+  color: #5b6b6e;
+  line-height: 1.5;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.headsup-bot-row { border-radius: 10px; }
+.headsup-bot-row:hover { background: #f6f4ef; }
+
+.headsup-bot-rowhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+.headsup-bot-caret { color: #9bb0b3; font-size: 11px; flex-shrink: 0; }
+.headsup-bot-author { font-family: var(--ub-display); font-weight: 500; font-size: 13px; }
+.headsup-bot-count { font-size: 11px; color: #6b7a7d; margin-left: auto; white-space: nowrap; }
+
+/* Friend status as a colored flag (replaces the old worded pill). The flag's
+   cloth is filled with currentColor, so the level class just sets the color. */
+.headsup-bot-flag {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+.headsup-bot-flag .headsup-flag-svg { width: 19px; height: 19px; }
+.headsup-flag-st-urgent { color: #dd2e44; } /* red */
+.headsup-flag-st-low    { color: #e8833a; } /* orange */
+.headsup-flag-st-mixed  { color: #e6a700; } /* yellow */
+.headsup-flag-st-ok     { color: #2e9e5b; } /* green */
+
+.headsup-bot-detail { padding: 2px 12px 12px 28px; }
+.headsup-bot-meaning { font-size: 12px; line-height: 1.45; margin-bottom: 6px; }
+.headsup-bot-facts { margin: 0; padding-left: 16px; }
+.headsup-bot-facts li { font-size: 11.5px; color: #5b6b6e; line-height: 1.45; margin: 2px 0; }
+
+.headsup-bot-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-top: 1px solid #ebe7e0;
+}
+.headsup-bot-more {
+  font-size: 12px;
+  font-weight: 600;
+  color: #006b79;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.headsup-bot-more:hover { text-decoration: underline; }
+.headsup-bot-pager { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.headsup-bot-page { font-size: 11.5px; color: #6b7a7d; min-width: 34px; text-align: center; }
+.headsup-bot-prev, .headsup-bot-next {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid #ddd8cf;
+  background: #fff;
+  color: #5b6b6e;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.headsup-bot-prev:hover:not(:disabled), .headsup-bot-next:hover:not(:disabled) { background: #f3f1ec; }
+.headsup-bot-prev:disabled, .headsup-bot-next:disabled { opacity: 0.4; cursor: default; }
+
+/* The "Supportive Comment" composer (inside its collapsible section): pick a
+   friend and the /cheer helper drafts a warm message. */
+.headsup-bot-saybox {
+  padding: 4px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f7f5f0;
+}
+.headsup-bot-sayfriend,
+.headsup-bot-saynote {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #ebe7e0;
+  border-radius: 9px;
+  font-family: var(--ub-sans);
+  font-size: 12.5px;
+  color: #1e1e1e;
+  background: #fff;
+}
+.headsup-bot-sayfriend:focus,
+.headsup-bot-saynote:focus { outline: none; border-color: #0090a2; }
+.headsup-bot-saygo {
+  align-self: flex-start;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #0090a2;
+  color: #fff;
+  font-family: var(--ub-display);
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.headsup-bot-saygo:hover { background: #007a8a; }
+.headsup-bot-saygo:active { transform: translateY(1px); }
+.headsup-bot-saysug { font-size: 12.5px; }
+.headsup-bot-saysug:empty { display: none; }
+.headsup-bot-saymsg { font-size: 12px; color: #5b6b6e; font-style: italic; padding: 4px 0; }
+
+/* Activity stats (the old debug HUD), inside the Activity collapsible section. */
+.headsup-bot-stats {
+  padding: 4px 14px 12px;
+  background: #f6f4ef;
+  font-size: 11.5px;
+  color: #5b6b6e;
+}
+.headsup-bot-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1px 0;
+}
+.headsup-bot-stat b { font-weight: 600; color: #1e1e1e; }
+.headsup-bot-laststat {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed #ebe7e0;
+  color: #6b7a7d;
+  font-style: italic;
+  word-break: break-word;
+}
+
+/* Analysis Log: one row per read (post / story / message), newest first. The
+   left border color mirrors the flag level so the rating reads at a glance. */
+.headsup-bot-lognote {
+  padding: 8px 14px 4px;
+  font-size: 11px;
+  color: #6b7a7d;
+  line-height: 1.45;
+}
+.headsup-bot-log {
+  overflow-y: auto;
+  max-height: 46vh;
+  padding: 4px 8px 10px;
+}
+.headsup-bot-logrow {
+  padding: 8px 10px;
+  margin: 4px 2px;
+  border-left: 3px solid #cdd6d8;
+  border-radius: 8px;
+  background: #f6f4ef;
+}
+.headsup-log-crisis, .headsup-log-heavy { border-left-color: #dd2e44; }
+.headsup-log-watch { border-left-color: #e6a700; }
+.headsup-log-good { border-left-color: #2e9e5b; }
+.headsup-log-unrelated { border-left-color: #9bb0b3; }
+.headsup-bot-logtop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.headsup-bot-logauthor {
+  font-family: var(--ub-display);
+  font-weight: 500;
+  font-size: 12.5px;
+  color: #1e1e1e;
+  word-break: break-word;
+}
+.headsup-bot-logscore {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0090a2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.headsup-bot-logmeta {
+  font-size: 10.5px;
+  color: #8a9799;
+  margin-top: 2px;
+  text-transform: capitalize;
+}
+.headsup-bot-logwhy {
+  font-size: 11.5px;
+  color: #5b6b6e;
+  line-height: 1.45;
+  margin-top: 4px;
+  word-break: break-word;
+}
